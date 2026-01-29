@@ -7,7 +7,6 @@ const {
     getSummaryData,
 } = require('../controllers/dashboardController');
 
-// Routes
 router.get('/monthly', getMonthlyData);
 router.get('/weekly', getWeeklyData);
 router.get('/yearly', getYearlyData);

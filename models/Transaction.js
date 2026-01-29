@@ -30,10 +30,9 @@ const transactionSchema = new mongoose.Schema({
         default: Date.now,
     },
 }, {
-    timestamps: true, // Adds createdAt and updatedAt
+    timestamps: true,
 });
 
-// Index for faster queries
 transactionSchema.index({ type: 1, date: -1 });
 transactionSchema.index({ category: 1 });
 transactionSchema.index({ division: 1 });

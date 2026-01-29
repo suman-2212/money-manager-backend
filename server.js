@@ -5,7 +5,9 @@ const cors = require('cors');
 
 const app = express();
 
-// Middleware
+/* =========================
+   Middleware
+========================= */
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -16,23 +18,33 @@ app.use((req, res, next) => {
     next();
 });
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/money-manager', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-})
-    .then(() => console.log('✅ MongoDB Connected Successfully'))
+/* =========================
+   MongoDB Atlas Connection
+========================= */
+
+// Debug (remove after success)
+console.log('🔍 Mongo URI Loaded:', !!process.env.MONGO_URI);
+
+mongoose
+    .connect(process.env.MONGO_URI)
+    .then(() => {
+        console.log('✅ MongoDB Atlas Connected Successfully');
+    })
     .catch((err) => {
         console.error('❌ MongoDB Connection Error:', err.message);
         process.exit(1);
     });
 
-// Routes
+/* =========================
+   Routes
+========================= */
 app.use('/api/transactions', require('./routes/transactions'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 app.use('/api/accounts', require('./routes/accounts'));
 
-// Health check route
+/* =========================
+   Health Check
+========================= */
 app.get('/health', (req, res) => {
     res.json({
         status: 'OK',
@@ -41,7 +53,9 @@ app.get('/health', (req, res) => {
     });
 });
 
-// Root route
+/* =========================
+   Root Route
+========================= */
 app.get('/', (req, res) => {
     res.json({
         message: 'Money Manager API',
@@ -55,12 +69,16 @@ app.get('/', (req, res) => {
     });
 });
 
-// 404 handler
+/* =========================
+   404 Handler
+========================= */
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found' });
 });
 
-// Error handling middleware
+/* =========================
+   Error Handler
+========================= */
 app.use((err, req, res, next) => {
     console.error('Error:', err.stack);
     res.status(err.status || 500).json({
@@ -69,8 +87,11 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Start server
+/* =========================
+   Start Server
+========================= */
 const PORT = process.env.PORT || 5000;
+
 app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
     console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);

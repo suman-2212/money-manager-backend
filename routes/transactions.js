@@ -8,7 +8,6 @@ const {
     deleteTransaction,
 } = require('../controllers/transactionController');
 
-// Routes
 router.get('/', getAllTransactions);
 router.get('/:id', getTransactionById);
 router.post('/', createTransaction);

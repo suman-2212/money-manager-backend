@@ -5,20 +5,17 @@ exports.getAllTransactions = async (req, res) => {
     try {
         const { type, category, division, startDate, endDate, limit } = req.query;
 
-        // Build query
         const query = {};
         if (type) query.type = type;
         if (category) query.category = category;
         if (division) query.division = division;
 
-        // Date range filter
         if (startDate || endDate) {
             query.date = {};
             if (startDate) query.date.$gte = new Date(startDate);
             if (endDate) query.date.$lte = new Date(endDate);
         }
 
-        // Execute query
         let queryBuilder = Transaction.find(query).sort({ date: -1, createdAt: -1 });
 
         if (limit) {
@@ -71,7 +68,6 @@ exports.createTransaction = async (req, res) => {
     try {
         const { type, amount, category, division, description, date } = req.body;
 
-        // Validation
         if (!type || !amount || !category) {
             return res.status(400).json({
                 success: false,
@@ -114,7 +110,6 @@ exports.updateTransaction = async (req, res) => {
             });
         }
 
-        // Check 12-hour restriction
         const hoursSinceCreation = (Date.now() - transaction.createdAt) / (1000 * 60 * 60);
         if (hoursSinceCreation > 12) {
             return res.status(403).json({
@@ -123,7 +118,6 @@ exports.updateTransaction = async (req, res) => {
             });
         }
 
-        // Update fields
         const { amount, category, division, description, date } = req.body;
 
         if (amount !== undefined) transaction.amount = amount;

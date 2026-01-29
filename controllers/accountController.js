@@ -24,7 +24,6 @@ exports.transferBetweenAccounts = async (req, res) => {
     try {
         const { fromAccountId, toAccountId, amount } = req.body;
 
-        // Validation
         if (!fromAccountId || !toAccountId || !amount) {
             return res.status(400).json({
                 success: false,
@@ -39,7 +38,6 @@ exports.transferBetweenAccounts = async (req, res) => {
             });
         }
 
-        // Get accounts
         const fromAccount = await Account.findById(fromAccountId);
         const toAccount = await Account.findById(toAccountId);
 
@@ -50,7 +48,6 @@ exports.transferBetweenAccounts = async (req, res) => {
             });
         }
 
-        // Check sufficient balance
         if (fromAccount.balance < amount) {
             return res.status(400).json({
                 success: false,
@@ -58,7 +55,6 @@ exports.transferBetweenAccounts = async (req, res) => {
             });
         }
 
-        // Perform transfer
         fromAccount.balance -= amount;
         toAccount.balance += amount;
 

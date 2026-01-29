@@ -5,7 +5,6 @@ const {
     transferBetweenAccounts,
 } = require('../controllers/accountController');
 
-// Routes
 router.get('/', getAllAccounts);
 router.post('/transfer', transferBetweenAccounts);
 
